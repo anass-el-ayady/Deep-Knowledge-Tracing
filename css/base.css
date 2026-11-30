@@ -1,0 +1,466 @@
+/* Cadre commun, palette, typographie.
+   Seul le cadre est commun : les contenus des maquettes diffèrent volontairement.
+   L'interface doit évoquer un outil plausible, jamais un outil existant :
+   nom d'application générique, aucun logo ni couleur d'établissement. */
+
+:root {
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --encre: #1b2430;       /* texte principal */
+  --gris: #586273;        /* texte secondaire : 6,2:1 sur blanc, 5,8:1 sur --fond-app */
+  --fond-app: #f4f6f9;    /* fond de la zone de contenu */
+  --surface: #ffffff;     /* cartes, tableaux */
+  --surface-2: #f8fafc;   /* en-têtes de tableau */
+  --trait: #e1e6ed;       /* filets */
+  --trait-fort: #c9d1dc;
+  --accent: #2b5797;      /* couleur d'interface unique (boutons, courbes, M) : 7,3:1 */
+  --alerte: #a1261c;      /* texte du badge À RISQUE : 7:1 sur --alerte-fond */
+  --alerte-fond: #fdecea;
+  --barre: #1b2430;       /* barre d'application */
+  --barre-texte: #c9d2de; /* 10:1 sur --barre */
+  --niv-m: #2b5797;       /* clarté faible  */
+  --niv-p: #b6c6df;       /* clarté moyenne */
+  --niv-n: #eef2f7;       /* clarté forte   */
+  --ombre: 0 1px 2px rgba(16, 24, 40, .06);
+  --rayon: 8px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--police);
+  color: var(--encre);
+  background: #dde2e8;
+}
+
+.bandeau {
+  margin: 0;
+  padding: 6px 0;
+  font-size: 11px;
+  color: #4a5363;
+  text-align: center;
+  letter-spacing: .02em;
+}
+
+/* ---------- Cadre commun : 820 x 620 ---------- */
+
+.cadre {
+  width: 820px;
+  height: 620px;
+  background: var(--fond-app);
+  overflow: hidden;
+  font-family: var(--police);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--encre);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border-radius: 10px;
+}
+
+.barre-app {
+  flex: none;
+  height: 44px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--barre);
+  color: #fff;
+}
+.marque {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #7aa3e6, var(--accent));
+}
+.nom-app { font-size: 14px; font-weight: 600; letter-spacing: .01em; }
+.espace { margin-left: auto; font-size: 12px; color: var(--barre-texte); }
+.avatar { width: 28px; height: 28px; }
+.avatar-fond { fill: #36435a; }
+.avatar-trait { fill: none; stroke: var(--barre-texte); stroke-width: 1.6; }
+
+.contenu {
+  flex: 1;
+  min-height: 0;
+  padding: 20px 32px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.entete { margin-bottom: 16px; }
+.entete .rubrique {
+  margin: 0;
+  font-size: 12px;
+  font-variant-caps: all-small-caps;
+  letter-spacing: .08em;
+  color: var(--gris);
+}
+.entete h1 {
+  margin: 1px 0 1px;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -.005em;
+}
+.entete .contexte { margin: 0; font-size: 13px; color: var(--gris); }
+
+.corps { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pied-vue { margin: auto 0 0; padding-top: 10px; font-size: 11px; color: var(--gris); }
+
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Surface commune : cartes et tableaux. */
+.surface, .encart, .tableau, .compteur, .carte, .replie, .matrice-boite,
+.synthese, .multiple, .groupe, .moi-carte {
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+/* ---------- A : probabilité brute ---------- */
+
+.encart {
+  margin: 0 0 14px;
+  padding: 9px 14px;
+  border-left: 3px solid var(--trait-fort);
+  font-size: 12px;
+}
+.encart p { margin: 0; }
+.encart p + p { margin-top: 2px; }
+
+.tableau {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+.tableau th {
+  padding: 8px 12px;
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gris);
+  text-align: left;
+  border-bottom: 1px solid var(--trait);
+}
+.tableau th.num { text-align: right; }
+.tableau td { padding: 8px 12px; border-bottom: 1px solid var(--trait); }
+.tableau tbody tr:last-child td { border-bottom: 0; }
+.notion-item {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--niv-n);
+  font-size: 11px;
+  color: var(--gris);
+}
+
+/* ---------- B : drapeau « à risque » ---------- */
+
+.compteur {
+  margin: 0 0 10px;
+  padding: 9px 16px;
+  border-left: 4px solid var(--alerte);
+  font-size: 16px;
+  font-weight: 600;
+}
+/* Une seule colonne : une liste d'ordres se lit de haut en bas.
+   Au-delà de la hauteur disponible, la liste défile ; le pied reste visible. */
+.cartes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.carte { flex: none; padding: 7px 14px; }
+.carte-tete { display: flex; align-items: center; gap: 12px; }
+.carte .nom { margin: 0; font-weight: 600; }
+.carte .motif { margin: 0; flex: 1; font-size: 12px; color: var(--gris); }
+.badge {
+  flex: none;
+  padding: 2px 8px;
+  background: var(--alerte-fond);
+  color: var(--alerte);
+  border: 1px solid #f4c7c2;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.carte-action { display: flex; align-items: center; gap: 16px; margin-top: 2px; }
+.carte .action { margin: 0; flex: 1; font-size: 14px; }
+.decision { margin: 0; padding: 0; border: 0; display: flex; gap: 6px; flex: none; }
+.choix span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 84px;
+  padding: 0 14px;
+  border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon);
+  background: var(--surface);
+  color: var(--encre);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+.choix input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.choix input:focus-visible + span { outline: 3px solid var(--encre); outline-offset: 2px; }
+.masque {   /* masqué visuellement, accessible au clavier et aux lecteurs d'écran */
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: 0; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  opacity: 0;
+}
+.replie {
+  flex: none;
+  margin: 6px 0 0;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--gris);
+}
+.actions {
+  flex: none;
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.validation { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.auto { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--gris); }
+.auto input { margin: 0; accent-color: var(--accent); }
+.bouton {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 20px;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seuil { margin: 0; font-size: 10px; color: var(--gris); }
+
+/* ---------- C : carte des notions ---------- */
+
+.legende {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  gap: 18px;
+  font-size: 12px;
+}
+.legende li { display: flex; align-items: center; gap: 6px; }
+.pastille {
+  display: inline-block;
+  width: 22px;
+  height: 18px;
+  line-height: 16px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--trait-fort);
+  border-radius: 4px;
+}
+.matrice-boite { padding: 4px 6px; }
+.matrice { width: 100%; border-collapse: separate; border-spacing: 3px; }
+.matrice th { font-size: 12px; font-weight: 600; color: var(--gris); padding: 3px 6px; }
+.matrice thead th { text-align: center; }
+.matrice tbody th { text-align: left; color: var(--encre); font-weight: 500; font-size: 13px; }
+.matrice td.niv { text-align: center; font-weight: 700; height: 31px; border-radius: 4px; }
+.niv-M { background: var(--niv-m); color: #fff; }
+.niv-P { background: var(--niv-p); color: var(--encre); }
+.niv-N { background: var(--niv-n); color: var(--encre); }
+.synthese {
+  margin: 10px 0 0;
+  padding: 9px 14px;
+  border-left: 3px solid var(--accent);
+  font-size: 13px;
+}
+.synthese p { margin: 0; }
+.synthese p + p { margin-top: 2px; }
+
+/* ---------- D : courbes de tendance ---------- */
+
+.multiples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.multiple { padding: 10px 12px 8px; }
+.multiple .nom { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.multiple svg { display: block; width: 100%; height: auto; }
+.multiple .valeur { margin: 2px 0 0; font-size: 11px; color: var(--gris); }
+.courbe { fill: none; stroke: var(--accent); stroke-width: 2; }
+.point { fill: var(--accent); }
+.repere { stroke: var(--gris); stroke-width: 1; stroke-dasharray: 3 3; }
+.axe { stroke: var(--trait-fort); stroke-width: 1; }
+.lib-axe { font-size: 10px; fill: var(--gris); font-family: var(--police); }
+
+/* ---------- E : groupes ---------- */
+
+.groupes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.groupe { padding: 10px 14px; }
+.groupe p { margin: 0; }
+.groupe-titre { font-weight: 600; font-size: 15px; }
+.groupe-membres { margin-top: 2px !important; font-size: 12px; color: var(--gris); }
+.groupe-action { margin-top: 6px !important; font-size: 14px; }
+.groupe-etiquette {
+  margin-right: 8px;
+  font-size: 11px;
+  font-variant-caps: all-small-caps;
+  letter-spacing: .06em;
+  color: var(--gris);
+}
+
+/* ---------- L : restitution adressée à l'apprenant ---------- */
+
+.moi-carte { margin-top: 14px; padding: 20px 24px; max-width: 520px; }
+.moi-intro { margin: 0 0 8px; font-size: 16px; }
+.moi-grand {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+.moi-note { margin: 0; font-size: 13px; color: var(--gris); }
+.moi-statut {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 8px 14px;
+  border-radius: var(--rayon);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.moi-statut.alerte { background: var(--alerte-fond); color: var(--alerte); border: 1px solid #f4c7c2; }
+.moi-statut.neutre { background: var(--surface-2); color: var(--encre); border: 1px solid var(--trait); }
+.moi-notions { list-style: none; margin: 8px 0 0; padding: 0; }
+.moi-notions li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--trait);
+}
+.moi-notions li:last-child { border-bottom: 0; }
+.moi-notions .pastille { width: auto; padding: 0 8px; }
+
+/* ---------- Accueil ---------- */
+
+.accueil { max-width: 1140px; margin: 0 auto; padding: 8px 24px 40px; }
+.accueil h1 { font-size: 22px; font-weight: 650; margin: 12px 0 4px; }
+.accueil .sous-titre { margin: 0 0 20px; color: #4a5363; }
+.liens-haut { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; padding: 0; list-style: none; }
+.liens-haut a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--accent);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.liens-haut a:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.vignettes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(346px, 1fr));
+  gap: 24px;
+}
+.vignette > a { display: block; color: inherit; text-decoration: none; }
+.vignette > a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.miniature {
+  width: 346px;
+  height: 262px;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, .12);
+}
+.miniature .cadre { transform: scale(.42); transform-origin: 0 0; }
+.vignette .legende-vignette { display: block; margin-top: 8px; font-weight: 600; }
+.vignette .note-vignette { display: block; font-size: 12px; color: #4a5363; }
+.variantes { margin: 4px 0 0; font-size: 12px; color: #4a5363; }
+.variantes a { color: var(--accent); }
+.pied-accueil {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--trait-fort);
+  font-size: 13px;
+  color: #4a5363;
+  max-width: 760px;
+}
+.pied-accueil a { color: var(--accent); }
+.erreur { max-width: 640px; margin: 60px auto; padding: 20px; background: #fff; border: 1px solid var(--alerte); }
+
+/* ---------- Mode présentation ---------- */
+
+body.presentation { height: 100vh; overflow: hidden; }
+.scene {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ecran { display: flex; flex-direction: column; align-items: center; }
+.ecran[hidden] { display: none; }
+.ecran .cadre { box-shadow: 0 8px 28px rgba(16, 24, 40, .18), 0 1px 3px rgba(16, 24, 40, .1); }
+
+/* ---------- Page d'analyse ---------- */
+
+.analyse { max-width: 900px; margin: 0 auto; padding: 8px 24px 60px; background: #fff; }
+.avertissement {
+  margin: 12px 0 24px;
+  padding: 14px 18px;
+  border: 2px solid var(--alerte);
+  color: var(--alerte);
+  font-weight: 600;
+}
+.analyse h2 { margin: 32px 0 8px; font-size: 18px; border-bottom: 1px solid var(--trait); padding-bottom: 4px; }
+.analyse dt { margin-top: 12px; font-weight: 600; }
+.analyse dd { margin: 4px 0 0; padding: 8px 12px; min-height: 3em; background: var(--fond-app); color: var(--gris); }
+.analyse table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.analyse th, .analyse td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--trait); }
+.analyse td.a-completer { color: var(--gris); }
+
+/* ---------- Impression : une maquette par page A4 paysage ---------- */
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body, body.presentation { background: #fff; height: auto; overflow: visible; }
+  .scene { display: block; height: auto; }
+  .ecran, .ecran[hidden] {
+    display: flex !important;
+    transform: none !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+  }
+  .ecran:last-child { break-after: auto; page-break-after: auto; }
+  .ecran .cadre { box-shadow: none; border: 1px solid var(--trait-fort); }
+}
